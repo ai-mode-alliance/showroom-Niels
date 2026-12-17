@@ -125,3 +125,5 @@ Liever niet verhuizen maar een kopie? Een fork houdt de geschiedenis, maar blijf
 - Verzonnen gegevens van 104 weken staan in `public/tools/marketingdashboard/data/` (4 CSV-bestanden plus `leesmij.md` met de bewust ingebouwde opvallende weken). Gemaakt met een script, week voor week, seizoenspatroon met Black Friday.
 - Stap 2 klaar: het scherm staat in public/tools/marketingdashboard/index.html (week kiezen, filter per kanaal, vergelijken met week ervoor en zelfde week vorig jaar, wat opvalt bovenaan, tegels, advertenties, nieuwsbrief en social, grafiek van 12 weken). Linkkaart op de voorpagina. Lokaal getest, nog niet online gezet.
 - Volgende stap: online zetten (push naar main), daarna het wachtwoord-gesprek (zie Wachtwoord op de tools).
+- Getest in Edge (doorgeklikt: voorpagina, week eerder, kanaalfilter, grafiek, oudste week, terug). Eén foutje opgelost (kanaalnaam in kleine letter). Online gezet op https://showroom-niels.ai-mode-alliance.workers.dev/tools/marketingdashboard/ ; de kaart op de voorpagina opent hem. De tools staan nog open (geen wachtwoord).
+- Volgende stap: wachtwoord-gesprek (zie Wachtwoord op de tools) en daarna de volgende tool.
