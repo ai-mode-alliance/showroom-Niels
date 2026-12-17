@@ -60,7 +60,11 @@
   tr.totaal td { font-weight: 500; background: var(--warmwit); }
   .klein { display: block; font-size: 11px; color: var(--grijs); }
   .klein.goed { color: var(--groen); } .klein.slecht { color: var(--slecht); }
-  .grafiek { border: 1px solid var(--lijn); padding: 18px; background: var(--wit); }
+  .grafiek { border: 1px solid var(--lijn); padding: 18px; background: var(--wit); position: relative; }
+  .tip { position: absolute; z-index: 5; transform: translateX(-50%); background: var(--zwart); color: var(--wit); font-size: 13px; line-height: 1.5; letter-spacing: 0; padding: 10px 14px; pointer-events: none; white-space: nowrap; box-shadow: 0 4px 14px rgba(0,0,0,.25); }
+  .tip[hidden] { display: none; }
+  .tip b { font-weight: 500; }
+  .tip .goed b { color: #4CC37A; } .tip .slecht b { color: #FF7A7A; }
   .grafiek svg { width: 100%; height: auto; display: block; }
   .legenda { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12px; margin-top: 8px; }
   .legenda i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--zwart); vertical-align: middle; margin-right: 8px; }
@@ -391,7 +395,8 @@
     var B = 760, H = 250, L = 64, R = 16, T = 14, Bt = 36, bw = B - L - R, bh = H - T - Bt;
     function x(k) { return L + (pts.length > 1 ? bw * k / (pts.length - 1) : bw / 2); }
     function y(v) { return T + bh - bh * v / max; }
-    var s = '<svg viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="Verloop van de laatste 12 weken">';
+    grafiekData = { pts: pts, vorig: vorig, m: m, B: B, L: L, bw: bw, T: T, bh: bh, x: x, y: y };
+    var s = '<svg viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="Verloop van de laatste 12 weken" style="touch-action:pan-y;cursor:crosshair">';
     for (var t = 0; t <= 4; t++) {
       var val = max * t / 4, yy = y(val);
       s += '<line x1="' + L + '" x2="' + (B - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E5E5E5"/><text x="' + (L - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#6E6E6E">' + m.fmt(val).replace(/ per € 1/, '') + '</text>';
@@ -403,15 +408,48 @@
     s += '<polyline points="' + lijnV + '" fill="none" stroke="#000" stroke-width="2.5"/>';
     pts.forEach(function (p, k) {
       var laatste = k === pts.length - 1;
-      s += '<circle cx="' + x(k) + '" cy="' + y(p.v) + '" r="' + (laatste ? 6 : 3.5) + '" fill="' + (laatste ? '#D2091E' : '#000') + '"><title>' + weekLabel(p.w) + ': ' + m.fmt(p.v) + '</title></circle>';
+      s += '<circle cx="' + x(k) + '" cy="' + y(p.v) + '" r="' + (laatste ? 6 : 3.5) + '" fill="' + (laatste ? '#D2091E' : '#000') + '"></circle>';
       s += '<text x="' + x(k) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="#6E6E6E">wk ' + isoWeek(p.w) + '</text>';
     });
+    s += '<line id="gids" x1="0" x2="0" y1="' + T + '" y2="' + (T + bh) + '" stroke="#D2091E" stroke-width="1" visibility="hidden"/>' +
+      '<circle id="gvj" r="5" fill="#fff" stroke="#999" stroke-width="2" visibility="hidden"/>' +
+      '<circle id="gdj" r="7" fill="none" stroke="#D2091E" stroke-width="2.5" visibility="hidden"/>';
     s += '</svg>';
     var opties = METRIEKEN.filter(function (x) { return x.k === 'omzet' || x.k === 'bezoekers' || x.k === 'bestellingen'; }).map(function (x) {
       return '<option value="' + x.k + '"' + (x.k === grafiekMetriek ? ' selected' : '') + '>' + x.naam + '</option>';
     }).join('');
-    return '<section><div class="grafiekkop"><h2 style="margin:0">Laatste 12 weken</h2><select id="grafiekmetriek" aria-label="Wat toon je in de grafiek">' + opties + '</select></div><div class="grafiek">' + s +
+    return '<section><div class="grafiekkop"><h2 style="margin:0">Laatste 12 weken</h2><select id="grafiekmetriek" aria-label="Wat toon je in de grafiek">' + opties + '</select></div><p class="uitleg" style="margin:0 0 10px">Ga met de muis op de grafiek staan (of tik erop) voor de exacte aantallen van die week.</p><div class="grafiek"><div class="tip" id="tip" hidden></div>' + s +
       '<div class="legenda"><span><i></i>Dit jaar (rode stip: gekozen week)</span>' + (lijnJ ? '<span><i class="vorig"></i>Dezelfde weken vorig jaar</span>' : '<span>Van deze periode is nog geen cijfer van vorig jaar.</span>') + '</div></div></section>';
+  }
+
+  var grafiekData = null;
+  function koppelGrafiek() {
+    var svg = document.querySelector('.grafiek svg'), tip = document.getElementById('tip'), g = grafiekData;
+    if (!svg || !tip || !g) return;
+    var lijn = svg.querySelector('#gids'), dotJ = svg.querySelector('#gvj'), dotH = svg.querySelector('#gdj');
+    function verberg() { tip.hidden = true; lijn.setAttribute('visibility', 'hidden'); dotJ.setAttribute('visibility', 'hidden'); dotH.setAttribute('visibility', 'hidden'); }
+    function toon(e) {
+      var r = svg.getBoundingClientRect(), schaal = r.width / g.B;
+      var stap = g.bw / (g.pts.length - 1);
+      var k = Math.max(0, Math.min(g.pts.length - 1, Math.round(((e.clientX - r.left) / schaal - g.L) / stap)));
+      var p = g.pts[k], v = g.vorig[k], f = g.m.fmt, d = v ? delta(p.v, v.v, 'abs', 'hoog') : null;
+      tip.innerHTML = '<b>' + weekLabel(p.w) + '</b>' +
+        '<div>Dit jaar: <b>' + f(p.v) + '</b></div>' +
+        (v ? '<div>Zelfde week vorig jaar: <b>' + f(v.v) + '</b></div>' + (d ? '<div class="' + d.klasse + '">Verschil: <b>' + d.tekst + '</b></div>' : '')
+           : '<div>Geen cijfer van vorig jaar</div>');
+      tip.hidden = false;
+      lijn.setAttribute('x1', g.x(k)); lijn.setAttribute('x2', g.x(k)); lijn.setAttribute('visibility', 'visible');
+      dotH.setAttribute('cx', g.x(k)); dotH.setAttribute('cy', g.y(p.v)); dotH.setAttribute('visibility', 'visible');
+      if (v) { dotJ.setAttribute('cx', g.x(k)); dotJ.setAttribute('cy', g.y(v.v)); dotJ.setAttribute('visibility', 'visible'); } else dotJ.setAttribute('visibility', 'hidden');
+      var breed = tip.offsetWidth, hoog = tip.offsetHeight, kader = svg.parentNode.clientWidth;
+      var kr = svg.parentNode.getBoundingClientRect();
+      var cx = (r.left - kr.left) + g.x(k) * schaal, cy = (r.top - kr.top) + g.y(p.v) * schaal;
+      tip.style.left = Math.max(breed / 2 + 4, Math.min(kader - breed / 2 - 4, cx)) + 'px';
+      tip.style.top = (cy - hoog - 14 < 0 ? cy + 16 : cy - hoog - 14) + 'px';
+    }
+    svg.addEventListener('pointermove', toon);
+    svg.addEventListener('pointerdown', toon);
+    svg.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') verberg(); });
   }
 
   function teken() {
@@ -426,6 +464,7 @@
       advertentiesHtml(i, kanaal) + kanalenHtml(i) + grafiekHtml(i, kanaal);
     var gm = document.getElementById('grafiekmetriek');
     if (gm) gm.addEventListener('change', function () { grafiekMetriek = gm.value; teken(); });
+    koppelGrafiek();
     document.getElementById('week').value = w;
     document.getElementById('vorige').disabled = i === 0;
     document.getElementById('volgende').disabled = i === weken.length - 1;
