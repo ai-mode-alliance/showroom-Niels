@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marketingdashboard per week · Showroom van Niels</title>
+<meta name="description" content="Eén scherm met de belangrijkste marketingcijfers per week. Voorbeeldgegevens, verzonnen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display+SC:wght@400;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --zwart: #000; --wit: #fff; --warmwit: #FAF9F7; --lijn: #E5E5E5; --grijs: #6E6E6E;
+    --rood: #D2091E; --roze: #F0D8D6; --groen: #1F7A3F; --slecht: #D2091E;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Poppins, Helvetica, sans-serif; font-weight: 300; letter-spacing: .02em; line-height: 1.6; color: var(--grijs); background: var(--wit); }
+  .balk { background: var(--roze); color: var(--zwart); text-align: center; font-size: 12px; text-transform: uppercase; letter-spacing: .1em; padding: 10px 16px; font-weight: 500; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 5vw; border-bottom: 1px solid var(--lijn); }
+  .merk { font-family: "Playfair Display SC", Georgia, serif; font-size: 20px; letter-spacing: .18em; text-transform: uppercase; color: var(--zwart); }
+  header.top a { font-size: 12px; text-transform: uppercase; letter-spacing: .1em; color: var(--zwart); text-decoration: none; font-weight: 400; }
+  header.top a:hover { color: var(--rood); }
+  main { max-width: 1180px; margin: 0 auto; padding: 36px 5vw 70px; }
+  h1, h2 { font-family: "Playfair Display SC", Georgia, serif; font-weight: 400; text-transform: uppercase; letter-spacing: .08em; color: var(--zwart); line-height: 1.2; margin: 0; }
+  h1 { font-size: clamp(26px, 4vw, 40px); }
+  h2 { font-size: 20px; margin-bottom: 14px; }
+  .sub { margin: 6px 0 0; font-size: 14px; }
+  .keuzes { display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: flex-end; margin: 26px 0 0; padding: 18px 20px; background: var(--warmwit); border: 1px solid var(--lijn); }
+  .keuzes label { display: flex; flex-direction: column; font-size: 11px; text-transform: uppercase; letter-spacing: .15em; color: var(--grijs); font-weight: 500; gap: 6px; }
+  select { font: inherit; font-size: 15px; color: var(--zwart); padding: 9px 12px; border: 1px solid var(--zwart); background: var(--wit); min-width: 230px; border-radius: 0; }
+  .navknop { font: inherit; font-size: 13px; text-transform: uppercase; letter-spacing: .1em; padding: 10px 16px; border: 1px solid var(--zwart); background: var(--wit); color: var(--zwart); cursor: pointer; }
+  .navknop:hover:not(:disabled) { background: var(--zwart); color: var(--wit); }
+  .navknop:disabled { opacity: .35; cursor: default; }
+  section { margin-top: 38px; }
+  .samenvatting { margin: 30px 0 0; font-size: 17px; color: var(--zwart); }
+  .samenvatting b { font-weight: 500; }
+  .opvalt { background: var(--zwart); color: var(--wit); padding: 26px 28px; margin-top: 14px; }
+  .opvalt h2 { color: var(--wit); font-size: 16px; letter-spacing: .15em; margin-bottom: 12px; }
+  .opvalt ul { list-style: none; margin: 0; padding: 0; }
+  .opvalt li { display: flex; gap: 14px; align-items: flex-start; padding: 9px 0; border-top: 1px solid #2c2c2c; font-size: 15px; color: #E8E8E8; font-weight: 300; }
+  .opvalt li:first-child { border-top: 0; }
+  .stip { flex: none; width: 11px; height: 11px; border-radius: 50%; margin-top: 8px; background: #888; }
+  .stip.goed { background: #4CC37A; }
+  .stip.slecht { background: #FF5A5A; }
+  .tegels { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; }
+  .tegel { border: 1px solid var(--lijn); background: var(--warmwit); padding: 20px 20px 16px; }
+  .tnaam { font-size: 11px; text-transform: uppercase; letter-spacing: .15em; font-weight: 500; }
+  .waarde { font-size: 30px; font-weight: 400; color: var(--zwart); line-height: 1.2; margin: 6px 0 12px; letter-spacing: 0; }
+  .waarde.nvt { font-size: 22px; color: #AAA; }
+  .vergelijk { display: flex; justify-content: space-between; gap: 8px; font-size: 12px; border-top: 1px solid var(--lijn); padding: 6px 0 0; margin-top: 6px; }
+  .vergelijk b { font-weight: 500; white-space: nowrap; color: var(--grijs); }
+  .vergelijk b.goed { color: var(--groen); }
+  .vergelijk b.slecht { color: var(--slecht); }
+  .tabelkader { overflow-x: auto; border: 1px solid var(--lijn); }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; letter-spacing: 0; min-width: 640px; }
+  th { text-align: right; font-size: 11px; text-transform: uppercase; letter-spacing: .1em; font-weight: 500; color: var(--grijs); padding: 12px 14px; background: var(--warmwit); border-bottom: 1px solid var(--lijn); }
+  td { text-align: right; padding: 11px 14px; border-bottom: 1px solid var(--lijn); color: var(--zwart); }
+  th:first-child, td:first-child { text-align: left; }
+  tr:last-child td { border-bottom: 0; }
+  tr.totaal td { font-weight: 500; background: var(--warmwit); }
+  .klein { display: block; font-size: 11px; color: var(--grijs); }
+  .klein.goed { color: var(--groen); } .klein.slecht { color: var(--slecht); }
+  .grafiek { border: 1px solid var(--lijn); padding: 18px; background: var(--wit); }
+  .grafiek svg { width: 100%; height: auto; display: block; }
+  .legenda { display: flex; gap: 22px; flex-wrap: wrap; font-size: 12px; margin-top: 8px; }
+  .legenda i { display: inline-block; width: 22px; height: 0; border-top: 3px solid var(--zwart); vertical-align: middle; margin-right: 8px; }
+  .legenda i.vorig { border-top: 2px dashed #999; }
+  .grafiekkop { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+  .grafiekkop select { min-width: 160px; }
+  .fout { background: #fff3f3; border: 1px solid var(--rood); color: var(--zwart); padding: 18px 20px; }
+  .uitleg { font-size: 12px; margin-top: 10px; }
+  footer { background: var(--zwart); color: #B4B4B4; text-align: center; font-size: 13px; padding: 30px 6vw; }
+  footer strong { color: var(--wit); font-weight: 400; }
+</style>
+</head>
+<body>
+
+<div class="balk">Voorbeeldgegevens, verzonnen</div>
+
+<header class="top">
+  <span class="merk">Showroom</span>
+  <a href="../../index.html">&larr; Terug naar de voorpagina</a>
+</header>
+
+<main>
+  <h1>Marketing per week</h1>
+  <p class="sub">Voorbeeldgegevens, verzonnen &middot; kledingwebshop &middot; Shopware, Google Analytics, Google Ads, Meta Ads</p>
+
+  <div class="keuzes">
+    <label>Week
+      <select id="week"></select>
+    </label>
+    <label>Kanaal
+      <select id="kanaal"></select>
+    </label>
+    <div style="display:flex;gap:8px">
+      <button class="navknop" id="vorige" type="button">&larr; Week eerder</button>
+      <button class="navknop" id="volgende" type="button">Week later &rarr;</button>
+    </div>
+  </div>
+
+  <div id="inhoud"><p class="sub">Gegevens laden&hellip;</p></div>
+</main>
+
+<footer>
+  <strong>Voorbeeldgegevens, verzonnen</strong> &middot; alle cijfers op deze pagina zijn verzonnen
+</footer>
+
+<script>
+(function () {
+  var BESTANDEN = {
+    shop: 'data/shopware-weekomzet-voorbeeldgegevens-verzonnen.csv',
+    ga: 'data/google-analytics-kanalen-voorbeeldgegevens-verzonnen.csv',
+    gads: 'data/google-ads-campagnes-voorbeeldgegevens-verzonnen.csv',
+    meta: 'data/meta-ads-campagnes-voorbeeldgegevens-verzonnen.csv'
+  };
+  var KANALEN = [
+    { id: 'alles', naam: 'Alle kanalen', ga: null },
+    { id: 'zoeken', naam: 'Zoeken (gratis)', ga: 'Organic Search' },
+    { id: 'direct', naam: 'Direct', ga: 'Direct' },
+    { id: 'google', naam: 'Google-advertenties', ga: 'Paid Search' },
+    { id: 'meta', naam: 'Meta-advertenties', ga: 'Paid Social' },
+    { id: 'mail', naam: 'Nieuwsbrief', ga: 'Email' },
+    { id: 'social', naam: 'Social media (gratis)', ga: 'Organic Social' },
+    { id: 'verw', naam: 'Verwijzers', ga: 'Referral' }
+  ];
+  var GA_NAMEN = { 'Organic Search': 'zoeken', 'Direct': 'direct', 'Paid Search': 'Google-advertenties', 'Paid Social': 'Meta-advertenties', 'Email': 'de nieuwsbrief', 'Organic Social': 'social media', 'Referral': 'verwijzende sites' };
+
+  var nl = 'nl-NL';
+  function getal(x, d) { return x.toLocaleString(nl, { maximumFractionDigits: d || 0, minimumFractionDigits: d || 0 }); }
+  function int(x) { return getal(x, 0); }
+  function euro0(x) { return '€ ' + getal(x, 0); }
+  function euro2(x) { return '€ ' + getal(x, 2); }
+  function pct(x) { return getal(x * 100, 1) + '%'; }
+  function perEuro(x) { return '€ ' + getal(x, 2) + ' per € 1'; }
+
+  var METRIEKEN = [
+    { k: 'bezoekers', naam: 'Bezoekers', wie: 'Het aantal bezoekers', fmt: int, goed: 'hoog', type: 'abs' },
+    { k: 'bestellingen', naam: 'Bestellingen', wie: 'Het aantal bestellingen', fmt: int, goed: 'hoog', type: 'abs' },
+    { k: 'omzet', naam: 'Omzet', wie: 'De omzet', fmt: euro0, goed: 'hoog', type: 'abs' },
+    { k: 'conversie', naam: 'Koopt (conversie)', wie: 'Het percentage bezoekers dat koopt', fmt: pct, goed: 'hoog', type: 'pp' },
+    { k: 'kosten', naam: 'Advertentiekosten', wie: 'De advertentiekosten', fmt: euro0, goed: 'neutraal', type: 'abs' },
+    { k: 'roas', naam: 'Opbrengst per advertentie-euro', wie: 'De opbrengst per advertentie-euro', fmt: perEuro, goed: 'hoog', type: 'abs' },
+    { k: 'retour', naam: 'Retouren', wie: 'Het retourpercentage', fmt: pct, goed: 'laag', type: 'pp' }
+  ];
+
+  var data, weken = [], idx = {}, huidigIndex = 0, kanaal = KANALEN[0];
+
+  function csv(tekst) {
+    var regels = tekst.trim().split(/\r?\n/), kop = regels[0].split(',');
+    return regels.slice(1).map(function (r) {
+      var v = r.split(','), o = {};
+      kop.forEach(function (k, i) { o[k] = v[i]; });
+      return o;
+    });
+  }
+  function n(x) { return parseFloat(x); }
+
+  function laad() {
+    var sleutels = Object.keys(BESTANDEN);
+    return Promise.all(sleutels.map(function (s) {
+      return fetch(BESTANDEN[s]).then(function (r) { if (!r.ok) throw new Error(s); return r.text(); });
+    })).then(function (teksten) {
+      var d = {};
+      sleutels.forEach(function (s, i) { d[s] = csv(teksten[i]); });
+      return d;
+    });
+  }
+
+  function indexeer(d) {
+    idx.shop = {}; idx.ga = {}; idx.gads = {}; idx.meta = {};
+    d.shop.forEach(function (r) { idx.shop[r.week_start] = r; weken.push(r.week_start); });
+    weken.sort();
+    d.ga.forEach(function (r) { (idx.ga[r.week_start] = idx.ga[r.week_start] || {})[r.channel_group] = r; });
+    d.gads.forEach(function (r) { (idx.gads[r.week_start] = idx.gads[r.week_start] || []).push(r); });
+    d.meta.forEach(function (r) { (idx.meta[r.week_start] = idx.meta[r.week_start] || []).push(r); });
+  }
+
+  /* ---------- weeklabels ---------- */
+  function isoWeek(w) {
+    var d = new Date(w + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + 3);
+    var jan1 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+    return Math.ceil(((d - jan1) / 86400000 + 1) / 7);
+  }
+  function datum(w, plus) {
+    var d = new Date(w + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + plus);
+    return d.toLocaleDateString(nl, { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  }
+  function weekLabel(w) {
+    var eind = new Date(w + 'T00:00:00Z'); eind.setUTCDate(eind.getUTCDate() + 6);
+    return 'Week ' + isoWeek(w) + ' · ' + datum(w, 0) + ' – ' + datum(w, 6) + ' ' + eind.getUTCFullYear();
+  }
+
+  /* ---------- cijfers ---------- */
+  function platform(rijen, kostKol, klikKol, waardeKol, aankoopKol) {
+    var p = { kosten: 0, klikken: 0, waarde: 0, aankopen: 0 };
+    (rijen || []).forEach(function (r) {
+      p.kosten += n(r[kostKol]); p.klikken += n(r[klikKol]); p.waarde += n(r[waardeKol]); p.aankopen += n(r[aankoopKol]);
+    });
+    return p;
+  }
+  function google(w) { return platform(idx.gads[w], 'cost_eur', 'clicks', 'conversion_value_eur', 'conversions'); }
+  function meta(w) { return platform(idx.meta[w], 'amount_spent_eur', 'link_clicks', 'purchase_conversion_value_eur', 'purchases'); }
+
+  function metrics(w, kan) {
+    var ga = idx.ga[w], shop = idx.shop[w];
+    if (!ga || !shop) return null;
+    var rijen = kan.ga ? [ga[kan.ga]] : Object.keys(ga).map(function (k) { return ga[k]; });
+    var bez = 0, tr = 0, gaOmzet = 0;
+    rijen.forEach(function (r) { bez += n(r.sessions); tr += n(r.transactions); gaOmzet += n(r.purchase_revenue_eur); });
+    var alles = !kan.ga, g = google(w), m = meta(w), kosten = null, waarde = null;
+    if (alles) { kosten = g.kosten + m.kosten; waarde = g.waarde + m.waarde; }
+    else if (kan.id === 'google') { kosten = g.kosten; waarde = g.waarde; }
+    else if (kan.id === 'meta') { kosten = m.kosten; waarde = m.waarde; }
+    return {
+      bezoekers: bez,
+      bestellingen: alles ? n(shop.orders) : tr,
+      omzet: alles ? n(shop.revenue_gross_eur) : gaOmzet,
+      conversie: bez ? tr / bez : null,
+      kosten: kosten,
+      roas: kosten ? waarde / kosten : null,
+      retour: alles ? n(shop.returned_orders) / n(shop.orders) : null
+    };
+  }
+
+  /* ---------- vergelijken ---------- */
+  function delta(h, v, type, goed) {
+    if (h == null || v == null || v === 0) return null;
+    var rel = (h - v) / v, tekst;
+    if (type === 'pp') {
+      var punt = (h - v) * 100;
+      tekst = (punt >= 0 ? '+' : '−') + getal(Math.abs(punt), 1) + ' punt';
+    } else {
+      tekst = (rel >= 0 ? '+' : '−') + getal(Math.abs(rel * 100), 0) + '%';
+    }
+    var klasse = 'neutraal';
+    if (Math.abs(rel) >= 0.01 && goed !== 'neutraal') klasse = ((rel > 0) === (goed === 'hoog')) ? 'goed' : 'slecht';
+    return { tekst: tekst, klasse: klasse, rel: rel };
+  }
+  function deltaHtml(d) { return d ? '<b class="' + d.klasse + '">' + d.tekst + '</b>' : '<b>–</b>'; }
+
+  /* ---------- wat opvalt ---------- */
+  function kandidaten(i, kan) {
+    var w = weken[i], h = metrics(w, kan);
+    var vw = i > 0 ? metrics(weken[i - 1], kan) : null;
+    var vj = i >= 52 ? metrics(weken[i - 52], kan) : null;
+    var lijst = [];
+    function voeg(id, wie, fmt, goed, hv, vwv, vjv) {
+      var best = null;
+      [[vwv, 'de week ervoor', 1], [vjv, 'dezelfde week vorig jaar', 0.85]].forEach(function (c) {
+        if (hv == null || c[0] == null || c[0] === 0) return;
+        var rel = (hv - c[0]) / c[0], score = Math.abs(rel) * c[2];
+        if (!best || score > best.score) best = { score: score, rel: rel, wanneer: c[1], v: c[0] };
+      });
+      if (!best || best.score < 0.15) return;
+      var klasse = 'neutraal';
+      if (goed !== 'neutraal') klasse = ((best.rel > 0) === (goed === 'hoog')) ? 'goed' : 'slecht';
+      lijst.push({
+        id: id, score: best.score, klasse: klasse,
+        tekst: wie + (/advertentiekosten/.test(wie) ? ' zijn ' : ' is ') + getal(Math.abs(best.rel) * 100, 0) + '% ' + (best.rel > 0 ? 'hoger' : 'lager') + ' dan ' + best.wanneer + ' (' + fmt(hv) + ' tegen ' + fmt(best.v) + ').'
+      });
+    }
+    METRIEKEN.forEach(function (m) {
+      if (h[m.k] == null) return;
+      if ((kan.id === 'google' || kan.id === 'meta') && (m.k === 'kosten' || m.k === 'roas')) return;
+      voeg(m.k, m.wie, m.fmt, m.goed, h[m.k], vw && vw[m.k], vj && vj[m.k]);
+    });
+    // advertentiekanalen apart
+    var platforms = [];
+    if (kan.id === 'alles' || kan.id === 'google') platforms.push(['Google', google]);
+    if (kan.id === 'alles' || kan.id === 'meta') platforms.push(['Meta', meta]);
+    platforms.forEach(function (p) {
+      var f = p[1], a = f(w), b = i > 0 ? f(weken[i - 1]) : null, c = i >= 52 ? f(weken[i - 52]) : null;
+      function roas(x) { return x && x.kosten ? x.waarde / x.kosten : null; }
+      function cpc(x) { return x && x.klikken ? x.kosten / x.klikken : null; }
+      voeg('kosten-' + p[0], 'De advertentiekosten bij ' + p[0], euro0, 'neutraal', a.kosten, b && b.kosten, c && c.kosten);
+      voeg('roas-' + p[0], 'De opbrengst per advertentie-euro bij ' + p[0], perEuro, 'hoog', roas(a), roas(b), roas(c));
+      voeg('cpc-' + p[0], 'De gemiddelde prijs van een klik bij ' + p[0], euro2, 'laag', cpc(a), cpc(b), cpc(c));
+    });
+    // kanalen apart (alleen in de weergave "alle kanalen")
+    if (kan.id === 'alles') {
+      Object.keys(GA_NAMEN).forEach(function (ch) {
+        var a = idx.ga[w][ch], b = i > 0 ? idx.ga[weken[i - 1]][ch] : null, c = i >= 52 ? idx.ga[weken[i - 52]][ch] : null;
+        if (ch === 'Paid Search' || ch === 'Paid Social') return;
+        voeg('bez-' + ch, 'Het aantal bezoekers via ' + GA_NAMEN[ch], int, 'hoog', n(a.sessions), b && n(b.sessions), c && n(c.sessions));
+      });
+    }
+    lijst.sort(function (x, y) { return y.score - x.score; });
+    // cpc-tekst netjes maken
+    lijst.forEach(function (x) { x.tekst = x.tekst.replace(/kost gemiddeld meer of minder: dat is nu is /, 'kost gemiddeld '); });
+    return lijst.slice(0, 4);
+  }
+
+  /* ---------- tekenen ---------- */
+  function tegelsHtml(i, kan) {
+    var h = metrics(weken[i], kan);
+    var vw = i > 0 ? metrics(weken[i - 1], kan) : null;
+    var vj = i >= 52 ? metrics(weken[i - 52], kan) : null;
+    return '<div class="tegels">' + METRIEKEN.map(function (m) {
+      if (h[m.k] == null) {
+        return '<div class="tegel"><div class="tnaam">' + m.naam + '</div><div class="waarde nvt">niet van toepassing</div><div class="uitleg">' + (m.k === 'retour' ? 'Retouren zijn alleen bekend voor de hele webshop.' : 'Alleen bij Google- of Meta-advertenties, of alle kanalen.') + '</div></div>';
+      }
+      return '<div class="tegel"><div class="tnaam">' + m.naam + '</div><div class="waarde">' + m.fmt(h[m.k]) + '</div>' +
+        '<div class="vergelijk"><span>Week ervoor</span>' + deltaHtml(vw ? delta(h[m.k], vw[m.k], m.type, m.goed) : null) + '</div>' +
+        '<div class="vergelijk"><span>Zelfde week vorig jaar</span>' + deltaHtml(vj ? delta(h[m.k], vj[m.k], m.type, m.goed) : null) + '</div></div>';
+    }).join('') + '</div>';
+  }
+
+  function celDelta(h, v, goed) {
+    var d = delta(h, v, 'abs', goed || 'hoog');
+    return d ? '<span class="klein ' + d.klasse + '">' + d.tekst + ' t.o.v. week ervoor</span>' : '';
+  }
+
+  function advertentiesHtml(i, kan) {
+    if (!(kan.id === 'alles' || kan.id === 'google' || kan.id === 'meta')) return '';
+    var w = weken[i], vw = i > 0 ? weken[i - 1] : null;
+    function rijen(lijst, naam, kostKol, klikKol, waardeKol, aankoopKol, vorigeLijst) {
+      var tot = { k: 0, kl: 0, a: 0, o: 0 }, vtot = { k: 0, o: 0 }, html = '';
+      lijst.forEach(function (r, j) {
+        var k = n(r[kostKol]), kl = n(r[klikKol]), a = n(r[aankoopKol]), o = n(r[waardeKol]);
+        var vr = vorigeLijst && vorigeLijst[j];
+        var vk = vr ? n(vr[kostKol]) : null, vroas = vr && n(vr[kostKol]) ? n(vr[waardeKol]) / n(vr[kostKol]) : null;
+        tot.k += k; tot.kl += kl; tot.a += a; tot.o += o;
+        if (vr) { vtot.k += vk; vtot.o += n(vr[waardeKol]); }
+        var dk = delta(k, vk, 'abs', 'neutraal'), dr = delta(k ? o / k : null, vroas, 'abs', 'hoog');
+        html += '<tr><td>' + naam + ' &middot; ' + r.campaign + '</td><td>' + euro0(k) + (dk ? '<span class="klein ' + dk.klasse + '">' + dk.tekst + '</span>' : '') + '</td><td>' + int(kl) + '</td><td>' + euro2(kl ? k / kl : 0) + '</td><td>' + getal(a, 0) + '</td><td>' + euro0(o) + '</td><td>' + (k ? getal(o / k, 2) : '–') + (dr ? '<span class="klein ' + dr.klasse + '">' + dr.tekst + '</span>' : '') + '</td></tr>';
+      });
+      return html;
+    }
+    var html = '';
+    if (kan.id !== 'meta') html += rijen(idx.gads[w], 'Google', 'cost_eur', 'clicks', 'conversion_value_eur', 'conversions', vw && idx.gads[vw]);
+    if (kan.id !== 'google') html += rijen(idx.meta[w], 'Meta', 'amount_spent_eur', 'link_clicks', 'purchase_conversion_value_eur', 'purchases', vw && idx.meta[vw]);
+    return '<section><h2>Advertenties</h2><div class="tabelkader"><table><thead><tr><th>Campagne</th><th>Kosten</th><th>Klikken</th><th>Per klik</th><th>Aankopen</th><th>Opbrengst</th><th>Per € 1</th></tr></thead><tbody>' + html + '</tbody></table></div><p class="uitleg">De kleine cijfers zijn het verschil met de week ervoor. &ldquo;Per € 1&rdquo; is wat elke euro advertentiekosten oplevert aan omzet.</p></section>';
+  }
+
+  function kanalenHtml(i) {
+    var w = weken[i], vw = i > 0 ? weken[i - 1] : null, vj = i >= 52 ? weken[i - 52] : null;
+    var html = '';
+    [['Email', 'Nieuwsbrief'], ['Organic Social', 'Social media (gratis)']].forEach(function (c) {
+      var a = idx.ga[w][c[0]], b = vw && idx.ga[vw][c[0]], j = vj && idx.ga[vj][c[0]];
+      var d1 = b ? delta(n(a.sessions), n(b.sessions), 'abs', 'hoog') : null, d2 = j ? delta(n(a.sessions), n(j.sessions), 'abs', 'hoog') : null;
+      html += '<tr><td>' + c[1] + '</td><td>' + int(n(a.sessions)) + '</td><td>' + deltaHtml(d1) + '</td><td>' + deltaHtml(d2) + '</td><td>' + int(n(a.transactions)) + '</td><td>' + euro0(n(a.purchase_revenue_eur)) + '</td><td>' + pct(n(a.transactions) / n(a.sessions)) + '</td></tr>';
+    });
+    return '<section><h2>Nieuwsbrief en social media</h2><div class="tabelkader"><table><thead><tr><th>Kanaal</th><th>Bezoekers</th><th>Week ervoor</th><th>Vorig jaar</th><th>Bestellingen</th><th>Omzet</th><th>Koopt</th></tr></thead><tbody>' + html + '</tbody></table></div><p class="uitleg">Nieuwsbrief en gratis social media komen via Google Analytics binnen; ze hebben geen apart systeem.</p></section>';
+  }
+
+  var grafiekMetriek = 'omzet';
+  function grafiekHtml(i, kan) {
+    var m = METRIEKEN.filter(function (x) { return x.k === grafiekMetriek; })[0];
+    var van = Math.max(0, i - 11), pts = [], vorig = [];
+    for (var j = van; j <= i; j++) {
+      pts.push({ w: weken[j], v: metrics(weken[j], kan)[m.k] });
+      vorig.push(j - 52 >= 0 ? { w: weken[j - 52], v: metrics(weken[j - 52], kan)[m.k] } : null);
+    }
+    var alle = pts.map(function (p) { return p.v; }).concat(vorig.filter(Boolean).map(function (p) { return p.v; }));
+    var max = Math.max.apply(null, alle) * 1.1 || 1;
+    var B = 760, H = 250, L = 64, R = 16, T = 14, Bt = 36, bw = B - L - R, bh = H - T - Bt;
+    function x(k) { return L + (pts.length > 1 ? bw * k / (pts.length - 1) : bw / 2); }
+    function y(v) { return T + bh - bh * v / max; }
+    var s = '<svg viewBox="0 0 ' + B + ' ' + H + '" role="img" aria-label="Verloop van de laatste 12 weken">';
+    for (var t = 0; t <= 4; t++) {
+      var val = max * t / 4, yy = y(val);
+      s += '<line x1="' + L + '" x2="' + (B - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E5E5E5"/><text x="' + (L - 8) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="#6E6E6E">' + m.fmt(val).replace(/ per € 1/, '') + '</text>';
+    }
+    var lijnV = '', lijnJ = '';
+    vorig.forEach(function (p, k) { if (p) lijnJ += (lijnJ ? ' ' : '') + x(k) + ',' + y(p.v); });
+    pts.forEach(function (p, k) { lijnV += (lijnV ? ' ' : '') + x(k) + ',' + y(p.v); });
+    if (lijnJ) s += '<polyline points="' + lijnJ + '" fill="none" stroke="#999" stroke-width="2" stroke-dasharray="6 5"/>';
+    s += '<polyline points="' + lijnV + '" fill="none" stroke="#000" stroke-width="2.5"/>';
+    pts.forEach(function (p, k) {
+      var laatste = k === pts.length - 1;
+      s += '<circle cx="' + x(k) + '" cy="' + y(p.v) + '" r="' + (laatste ? 6 : 3.5) + '" fill="' + (laatste ? '#D2091E' : '#000') + '"><title>' + weekLabel(p.w) + ': ' + m.fmt(p.v) + '</title></circle>';
+      s += '<text x="' + x(k) + '" y="' + (H - 12) + '" text-anchor="middle" font-size="11" fill="#6E6E6E">wk ' + isoWeek(p.w) + '</text>';
+    });
+    s += '</svg>';
+    var opties = METRIEKEN.filter(function (x) { return x.k === 'omzet' || x.k === 'bezoekers' || x.k === 'bestellingen'; }).map(function (x) {
+      return '<option value="' + x.k + '"' + (x.k === grafiekMetriek ? ' selected' : '') + '>' + x.naam + '</option>';
+    }).join('');
+    return '<section><div class="grafiekkop"><h2 style="margin:0">Laatste 12 weken</h2><select id="grafiekmetriek" aria-label="Wat toon je in de grafiek">' + opties + '</select></div><div class="grafiek">' + s +
+      '<div class="legenda"><span><i></i>Dit jaar (rode stip: gekozen week)</span>' + (lijnJ ? '<span><i class="vorig"></i>Dezelfde weken vorig jaar</span>' : '<span>Van deze periode is nog geen cijfer van vorig jaar.</span>') + '</div></div></section>';
+  }
+
+  function teken() {
+    var i = huidigIndex, w = weken[i], h = metrics(w, kanaal);
+    var vw = i > 0 ? metrics(weken[i - 1], kanaal) : null;
+    var opvalt = kandidaten(i, kanaal);
+    var samen = '<p class="samenvatting"><b>' + weekLabel(w) + '</b> (' + kanaal.naam.toLowerCase() + '): ' + euro0(h.omzet) + ' omzet, ' + int(h.bestellingen) + ' bestellingen en ' + int(h.bezoekers) + ' bezoekers.</p>';
+    var lijst = opvalt.length ? '<ul>' + opvalt.map(function (o) { return '<li><span class="stip ' + o.klasse + '"></span><span>' + o.tekst + '</span></li>'; }).join('') + '</ul>' : '<ul><li><span class="stip"></span><span>Een rustige week: geen enkel cijfer wijkt sterk af van de week ervoor of van vorig jaar.</span></li></ul>';
+    document.getElementById('inhoud').innerHTML = samen +
+      '<div class="opvalt"><h2>Wat opvalt</h2>' + lijst + '</div>' +
+      '<section><h2>De belangrijkste cijfers</h2>' + tegelsHtml(i, kanaal) + '<p class="uitleg">Groen is beter, rood is slechter (bij retouren is minder beter). Advertentiekosten krijgen geen kleur: meer uitgeven is niet per se slecht.</p></section>' +
+      advertentiesHtml(i, kanaal) + kanalenHtml(i) + grafiekHtml(i, kanaal);
+    var gm = document.getElementById('grafiekmetriek');
+    if (gm) gm.addEventListener('change', function () { grafiekMetriek = gm.value; teken(); });
+    document.getElementById('week').value = w;
+    document.getElementById('vorige').disabled = i === 0;
+    document.getElementById('volgende').disabled = i === weken.length - 1;
+  }
+
+  function start() {
+    var wk = document.getElementById('week'), kn = document.getElementById('kanaal');
+    wk.innerHTML = weken.slice().reverse().map(function (w) { return '<option value="' + w + '">' + weekLabel(w) + '</option>'; }).join('');
+    kn.innerHTML = KANALEN.map(function (k) { return '<option value="' + k.id + '">' + k.naam + '</option>'; }).join('');
+    huidigIndex = weken.length - 1;
+    var q = new URLSearchParams(location.search);
+    if (q.get('week') && weken.indexOf(q.get('week')) >= 0) huidigIndex = weken.indexOf(q.get('week'));
+    var gevonden = KANALEN.filter(function (k) { return k.id === q.get('kanaal'); })[0];
+    if (gevonden) { kanaal = gevonden; kn.value = gevonden.id; }
+    wk.addEventListener('change', function () { huidigIndex = weken.indexOf(wk.value); teken(); });
+    kn.addEventListener('change', function () { kanaal = KANALEN.filter(function (k) { return k.id === kn.value; })[0]; teken(); });
+    document.getElementById('vorige').addEventListener('click', function () { if (huidigIndex > 0) { huidigIndex--; teken(); } });
+    document.getElementById('volgende').addEventListener('click', function () { if (huidigIndex < weken.length - 1) { huidigIndex++; teken(); } });
+    teken();
+  }
+
+  laad().then(function (d) { data = d; indexeer(d); start(); }).catch(function () {
+    document.getElementById('inhoud').innerHTML = '<div class="fout">De gegevens konden niet worden geladen. Open deze pagina via het webadres van de showroom, niet als los bestand op je computer.</div>';
+  });
+})();
+</script>
+</body>
+</html>
