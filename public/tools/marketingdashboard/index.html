@@ -69,6 +69,9 @@
   .grafiekkop select { min-width: 160px; }
   .fout { background: #fff3f3; border: 1px solid var(--rood); color: var(--zwart); padding: 18px 20px; }
   .uitleg { font-size: 12px; margin-top: 10px; }
+  table.bron th, table.bron td { text-align: left; vertical-align: top; }
+  table.bron td:last-child { color: var(--grijs); }
+  code { font-size: 12px; background: var(--warmwit); padding: 1px 6px; border: 1px solid var(--lijn); }
   footer { background: var(--zwart); color: #B4B4B4; text-align: center; font-size: 13px; padding: 30px 6vw; }
   footer strong { color: var(--wit); font-weight: 400; }
 </style>
@@ -100,6 +103,37 @@
   </div>
 
   <div id="inhoud"><p class="sub">Gegevens laden&hellip;</p></div>
+
+  <section id="bronnen">
+    <h2>Welke gegevens gebruikt dit scherm?</h2>
+    <p class="sub" style="margin-bottom:14px">Voorbeeldgegevens, verzonnen. Per cijfer staat hier uit welk systeem het komt, hoe de kolom in ons voorbeeldbestand heet, en hoe het cijfer in het systeem zelf heet. Heet iets bij jullie anders, of ontbreekt het? Dan pas ik dit aan.</p>
+    <div class="tabelkader"><table class="bron">
+      <thead><tr><th>Wat je ziet</th><th>Systeem</th><th>Kolom in ons bestand</th><th>Naam in het systeem zelf</th></tr></thead>
+      <tbody>
+        <tr><td>Week</td><td>alle vier</td><td><code>week_start</code></td><td>Begindatum van de week (maandag)</td></tr>
+        <tr><td>Omzet (alle kanalen)</td><td>Shopware</td><td><code>revenue_gross_eur</code></td><td>Totaalbedrag van de bestelling, inclusief btw</td></tr>
+        <tr><td>Bestellingen (alle kanalen)</td><td>Shopware</td><td><code>orders</code></td><td>Aantal bestellingen</td></tr>
+        <tr><td>Retouren</td><td>Shopware</td><td><code>returned_orders</code></td><td>Aantal geretourneerde bestellingen</td></tr>
+        <tr><td>Bezoekers</td><td>Google Analytics</td><td><code>sessions</code></td><td>Sessies (een bezoek aan de webshop)</td></tr>
+        <tr><td>Kanaal</td><td>Google Analytics</td><td><code>channel_group</code></td><td>Standaard kanaalgroep van de sessie: Organic Search, Direct, Paid Search, Paid Social, Email, Organic Social, Referral</td></tr>
+        <tr><td>Bestellingen per kanaal</td><td>Google Analytics</td><td><code>transactions</code></td><td>Transacties</td></tr>
+        <tr><td>Omzet per kanaal</td><td>Google Analytics</td><td><code>purchase_revenue_eur</code></td><td>Aankoopomzet</td></tr>
+        <tr><td>Google: kosten</td><td>Google Ads</td><td><code>cost_eur</code></td><td>Kosten</td></tr>
+        <tr><td>Google: klikken</td><td>Google Ads</td><td><code>clicks</code></td><td>Klikken</td></tr>
+        <tr><td>Google: aankopen</td><td>Google Ads</td><td><code>conversions</code></td><td>Conversies</td></tr>
+        <tr><td>Google: opbrengst</td><td>Google Ads</td><td><code>conversion_value_eur</code></td><td>Conversiewaarde</td></tr>
+        <tr><td>Google: campagne</td><td>Google Ads</td><td><code>campaign</code></td><td>Campagne</td></tr>
+        <tr><td>Meta: kosten</td><td>Meta Ads</td><td><code>amount_spent_eur</code></td><td>Bedrag uitgegeven</td></tr>
+        <tr><td>Meta: klikken</td><td>Meta Ads</td><td><code>link_clicks</code></td><td>Linkklikken</td></tr>
+        <tr><td>Meta: aankopen</td><td>Meta Ads</td><td><code>purchases</code></td><td>Aankopen</td></tr>
+        <tr><td>Meta: opbrengst</td><td>Meta Ads</td><td><code>purchase_conversion_value_eur</code></td><td>Conversiewaarde van aankopen</td></tr>
+        <tr><td>Meta: campagne</td><td>Meta Ads</td><td><code>campaign</code></td><td>Campagnenaam</td></tr>
+      </tbody>
+    </table></div>
+    <p class="uitleg"><b>Zelf uitgerekend door het scherm:</b> het percentage bezoekers dat koopt (transacties gedeeld door sessies), de opbrengst per advertentie-euro (conversiewaarde gedeeld door kosten), de prijs per klik (kosten gedeeld door klikken) en het retourpercentage (retouren gedeeld door bestellingen).</p>
+    <p class="uitleg"><b>Wel in de bestanden, maar nog niet gebruikt:</b> omzet zonder btw, gemiddeld orderbedrag, nieuwe en terugkerende klanten (Shopware); gebruikers, nieuwe gebruikers en betrokken sessies (Google Analytics); vertoningen en doorklikpercentage (Google Ads); vertoningen, bereik en doorklikpercentage (Meta Ads).</p>
+    <p class="uitleg"><b>Let op:</b> de namen in het systeem zijn die van de standaardversie. Heet iets bij jullie anders, staat de taal anders ingesteld, of heb je een cijfer niet (bijvoorbeeld retouren in Shopware)? Zeg het, dan pas ik het scherm en de voorbeeldgegevens aan.</p>
+  </section>
 </main>
 
 <footer>
