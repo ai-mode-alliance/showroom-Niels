@@ -121,6 +121,6 @@ Liever niet verhuizen maar een kopie? Een fork houdt de geschiedenis, maar blijf
 (Hier schrijft Claude aan het eind van elke sessie op wat er gebouwd is, waar de deelnemer gebleven is en wat de volgende stap is.)
 
 ### 17 december 2026: marketingdashboard, stap 1 (gegevens)
-- Systemen van Niels: Shopware, Google Analytics, Google Ads, Meta Ads. Nieuwsbrieven en social media zitten als kanaal in Google Analytics (geen apart nieuwsbriefsysteem). Webshop ± 25.000 euro per week; er is ook een fysieke winkel van 1 tot 2 miljoen per maand (alleen achtergrond).
+- Systemen van Niels: Shopware, Google Analytics, Google Ads, Meta Ads. Nieuwsbrieven en social media zitten als kanaal in Google Analytics (geen apart nieuwsbriefsysteem). Kledingwebshop, ± 25.000 euro per week (voorjaars- en najaarspiek, uitverkoop januari en zomer, veel retouren); er is ook een fysieke winkel van 1 tot 2 miljoen per maand (alleen achtergrond).
 - Verzonnen gegevens van 104 weken staan in `public/tools/marketingdashboard/data/` (4 CSV-bestanden plus `leesmij.md` met de bewust ingebouwde opvallende weken). Gemaakt met een script, week voor week, seizoenspatroon met Black Friday.
 - Volgende stap: het scherm bouwen (week kiezen, filter per kanaal, vergelijken met week ervoor en zelfde week vorig jaar, wat opvalt bovenaan). Eerst plan, dan wachten op ja. Op elke pagina "Voorbeeldgegevens, verzonnen". Nog niet online gezet.

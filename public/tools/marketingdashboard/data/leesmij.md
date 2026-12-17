@@ -1,6 +1,6 @@
 # Voorbeeldgegevens, verzonnen
 
-Alle cijfers in deze map zijn verzonnen. Het gaat om 104 weken (maandag 16 december 2024 t/m week van maandag 7 december 2026), een middelgrote webshop met zo'n 25.000 euro omzet per week. Prijzen zijn inclusief btw, tenzij de kolom `net` heet.
+Alle cijfers in deze map zijn verzonnen. Het gaat om 104 weken (maandag 16 december 2024 t/m week van maandag 7 december 2026), een middelgrote kledingwebshop met zo'n 25.000 euro omzet per week. Seizoenspatroon van kleding: drukte in het voorjaar en najaar, uitverkoop in januari en in de zomer, Black Friday, en veel retouren (20 tot 30% van de bestellingen, meer na de feestdagen en de zomersale). Prijzen zijn inclusief btw, tenzij de kolom `net` heet.
 
 | Bestand | Vorm van | Per rij |
 |---|---|---|
