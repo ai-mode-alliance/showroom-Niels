@@ -456,7 +456,7 @@
     var i = huidigIndex, w = weken[i], h = metrics(w, kanaal);
     var vw = i > 0 ? metrics(weken[i - 1], kanaal) : null;
     var opvalt = kandidaten(i, kanaal);
-    var samen = '<p class="samenvatting"><b>' + weekLabel(w) + '</b> (' + kanaal.naam.toLowerCase() + '): ' + euro0(h.omzet) + ' omzet, ' + int(h.bestellingen) + ' bestellingen en ' + int(h.bezoekers) + ' bezoekers.</p>';
+    var samen = '<p class="samenvatting"><b>' + weekLabel(w) + '</b> (' + (kanaal.naam === 'Alle kanalen' ? 'alle kanalen' : kanaal.naam) + '): ' + euro0(h.omzet) + ' omzet, ' + int(h.bestellingen) + ' bestellingen en ' + int(h.bezoekers) + ' bezoekers.</p>';
     var lijst = opvalt.length ? '<ul>' + opvalt.map(function (o) { return '<li><span class="stip ' + o.klasse + '"></span><span>' + o.tekst + '</span></li>'; }).join('') + '</ul>' : '<ul><li><span class="stip"></span><span>Een rustige week: geen enkel cijfer wijkt sterk af van de week ervoor of van vorig jaar.</span></li></ul>';
     document.getElementById('inhoud').innerHTML = samen +
       '<div class="opvalt"><h2>Wat opvalt</h2>' + lijst + '</div>' +
